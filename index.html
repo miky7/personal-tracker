@@ -51,6 +51,7 @@ img{max-width:100%}
   --c-read:#9B43BF; --c-read-soft:#F2E4F8;
   --c-money:#C9356A; --c-money-soft:#FAE3EB;
   --c-sleep:#1F8AA8; --c-sleep-soft:#DCEFF5;
+  --c-kcal:#B47A00; --c-kcal-soft:#FAF0D7;
   --ok:#17925B; --bad:#C93A3A; --bad-soft:#F8E1E1;
   --shadow:0 1px 2px rgba(15,26,30,.05),0 6px 20px rgba(15,26,30,.06);
   --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
@@ -67,6 +68,7 @@ img{max-width:100%}
   --c-read:#D58CF2; --c-read-soft:#33203D;
   --c-money:#FF7FA8; --c-money-soft:#3B1D29;
   --c-sleep:#62C6E3; --c-sleep-soft:#12313B;
+  --c-kcal:#F5C044; --c-kcal-soft:#3A2D10;
   --ok:#4BD493; --bad:#FF7B7B; --bad-soft:#3A1F22;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --hero-bg:#111113; color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -78,6 +80,7 @@ img{max-width:100%}
   --c-read:#D58CF2; --c-read-soft:#33203D;
   --c-money:#FF7FA8; --c-money-soft:#3B1D29;
   --c-sleep:#62C6E3; --c-sleep-soft:#12313B;
+  --c-kcal:#F5C044; --c-kcal-soft:#3A2D10;
   --ok:#4BD493; --bad:#FF7B7B; --bad-soft:#3A1F22;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); --hero-bg:#111113; color-scheme:dark}
 
@@ -180,6 +183,13 @@ html.sheet-open,html.sheet-open body{overflow:hidden}
 .k-read{--c:var(--c-read);--c-soft:var(--c-read-soft)}
 .k-money{--c:var(--c-money);--c-soft:var(--c-money-soft)}
 .k-sleep{--c:var(--c-sleep);--c-soft:var(--c-sleep-soft)}
+.k-kcal{--c:var(--c-kcal);--c-soft:var(--c-kcal-soft)}
+.chsub{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--muted);font-weight:600}
+.chsub b{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--ink);text-align:right}
+.chsep{height:1px;background:var(--line);margin:2px 0}
+.kcalc{display:flex;flex-direction:column;gap:10px;background:var(--well);border-radius:16px;padding:12px}
+.kcalc .field input,.kcalc .field select{background:var(--surface)}
+.field select{background:var(--well);border:1.5px solid transparent;border-radius:14px;padding:11px 12px;width:100%;font-size:16px;-webkit-appearance:none;appearance:none}
 
 /* navigazione giorno / settimana / mese */
 .daynav,.weeknav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;text-align:center}
@@ -472,7 +482,7 @@ th.n{text-align:right}
   #repBody>.empty{grid-column:1/-1;max-width:560px;justify-self:center}
   #repBody .stat{justify-content:center;padding:20px}
   #repBody .stat b{font-size:34px}
-  #v-obiettivi .bento{grid-auto-rows:auto}
+  #v-obiettivi .bento,#v-grafici .bento{grid-auto-rows:auto}
   #v-obiettivi .primary{max-width:360px;margin:0 auto}
   #v-obiettivi>p{text-align:center}
   .fsort #sortLbl{display:inline}
@@ -549,7 +559,7 @@ th.n{text-align:right}
   .rings{grid-template-columns:200px minmax(0,1fr)}
   .ringbox{width:200px;height:200px}
   .ringbox .rv b{font-size:46px}
-  .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .tile.wide{grid-column:auto}
   .tile{padding:18px}
 }
@@ -693,6 +703,14 @@ html.gated,html.gated body{overflow:hidden}
         <div class="field"><label class="hint" for="note">Note</label><textarea id="note" placeholder="Cosa hai studiato, come ti sei sentito…"></textarea></div>
       </div>
     </div>
+    <div class="bento">
+    <div class="card k-kcal">
+      <div class="khead"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.3 3 2.5 3 0-3-1.5-5 0-8z"/></svg></span><span class="label">Calorie</span><span class="hint" id="kcalGoalLbl"></span></div>
+      <div class="big" id="kcalVal"></div>
+      <div class="bar"><i id="kcalBar"></i></div>
+      <div class="addrow"><button class="chip" data-kadd="50">+50</button><button class="chip" data-kadd="100">+100</button><button class="chip" data-kadd="250">+250</button><button class="chip" data-kadd="500">+500</button></div>
+      <div class="field"><label class="hint" for="kcalIn">Oppure scrivi il totale (kcal)</label><input id="kcalIn" type="number" inputmode="numeric" min="0" step="10"></div>
+    </div>
     <div class="card k-sleep">
       <div class="khead"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="label">Sonno</span><span class="hint" id="sleepLbl"></span></div>
       <div class="row">
@@ -700,6 +718,7 @@ html.gated,html.gated body{overflow:hidden}
         <div class="stepper"><button id="slMinus" aria-label="Mezz'ora di sonno in meno">−</button><button id="slPlus" aria-label="Mezz'ora di sonno in più">+</button></div>
       </div>
       <input type="range" id="sleepRange" min="0" max="14" step="0.5" aria-label="Ore di sonno">
+    </div>
     </div>
     <div class="savebar"><button class="primary" id="save">Registra giornata</button></div>
     <div class="row" id="delRow" hidden><span class="hint" id="savedAt"></span><button class="ghost danger" id="del">Cancella giornata</button></div>
@@ -711,8 +730,11 @@ html.gated,html.gated body{overflow:hidden}
       <div class="card k-study" id="barCard"><div class="row"><div><span class="label" id="barTitle">Ore di studio</span><div class="hint" id="barHint">ultimi 14 giorni</div></div>
         <div class="mini" role="group" aria-label="Grafico da mostrare"><button data-bar="study" aria-pressed="true">Studio</button><button data-bar="sleep" aria-pressed="false">Sonno</button></div></div><div id="chStudy"></div>
         <div class="legend" id="barLegend"></div></div>
-      <div class="card k-prot"><div class="khead"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span><span class="label">Proteine</span><span class="hint">ultimi 14 giorni</span></div><div id="chProt"></div>
-        <div class="legend"><span><i style="background:var(--c-prot)"></i>fabbisogno coperto</span><span><i style="background:var(--c-prot);opacity:.32"></i>sotto fabbisogno</span></div></div>
+      <div class="card k-prot"><div class="khead"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span><span class="label">Proteine e calorie</span><span class="hint">ultimi 14 giorni</span></div>
+        <div class="chsub"><span>Proteine (g)</span><b id="chProtSub"></b></div><div id="chProt"></div>
+        <div class="chsep"></div>
+        <div class="chsub k-kcal"><span>Calorie (kcal)</span><b id="chKcalSub"></b></div><div id="chKcal" class="k-kcal"></div>
+        <div class="legend"><span><i style="background:var(--c-prot)"></i><i style="background:var(--c-kcal);margin-left:-3px"></i>fabbisogno raggiunto</span><span><i style="background:var(--c-prot);opacity:.32"></i><i style="background:var(--c-kcal);opacity:.32;margin-left:-3px"></i>sotto fabbisogno</span></div></div>
       <div class="card"><div class="row"><div><span class="label" id="calTitle">Allenamenti</span><div class="hint">ultime 8 settimane</div></div>
         <div class="mini" role="group" aria-label="Calendario da mostrare"><button data-cal="train" aria-pressed="true">Allenamenti</button><button data-cal="read" aria-pressed="false">Lettura</button></div></div><div id="chTrain" class="weeks"></div>
         <div class="legend" id="calLegend"></div></div>
@@ -803,8 +825,27 @@ html.gated,html.gated body{overflow:hidden}
         </div>
       </div>
     </div>
+    <div class="card k-kcal">
+      <div class="khead"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.3 3 2.5 3 0-3-1.5-5 0-8z"/></svg></span><span class="label">Fabbisogno calorico</span></div>
+      <div class="inline">
+        <div class="field"><label class="hint" for="sKcal">Calorie al giorno (kcal)</label><input id="sKcal" type="number" inputmode="numeric" min="1000" max="6000" step="10"></div>
+      </div>
+      <p class="hint" id="kcalNote">Se conosci già il tuo fabbisogno scrivilo qui. Altrimenti puoi stimarlo qui sotto.</p>
+      <div class="kcalc">
+        <span class="hint" style="font-weight:600">Stima rapida (formula di Mifflin-St Jeor, usa il peso scritto sopra)</span>
+        <div class="inline">
+          <div class="field"><label class="hint" for="cAlt">Altezza (cm)</label><input id="cAlt" type="number" inputmode="numeric" min="120" max="230" step="1" placeholder="178"></div>
+          <div class="field"><label class="hint" for="cEta">Età</label><input id="cEta" type="number" inputmode="numeric" min="14" max="99" step="1" placeholder="22"></div>
+        </div>
+        <div class="inline">
+          <div class="field"><label class="hint" for="cSex">Sesso</label><select id="cSex"><option value="m">Uomo</option><option value="f">Donna</option></select></div>
+          <div class="field"><label class="hint" for="cAct">Attività</label><select id="cAct"><option value="1.2">Sedentaria</option><option value="1.375">Leggera · 1–3 a sett.</option><option value="1.55" selected>Moderata · 3–5 a sett.</option><option value="1.725">Alta · 6–7 a sett.</option></select></div>
+        </div>
+        <button class="ghost" id="cCalc" type="button">Calcola e usa questo valore</button>
+      </div>
+    </div>
     <button class="primary" id="saveSet">Salva obiettivi</button>
-    <p class="hint">Il voto settimanale in trentesimi confronta la settimana con questi tre obiettivi: ore di studio, allenamenti e giorni con fabbisogno proteico coperto.</p>
+    <p class="hint">Il voto settimanale in trentesimi confronta la settimana con questi tre obiettivi: ore di studio, allenamenti e giorni con fabbisogno proteico coperto. Calorie e sonno non entrano nel voto.</p>
     <div class="card">
       <div class="khead"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 14l3-3 2 2 3-4"/></svg></span><span class="label">Widget e account</span></div>
       <p class="hint">Sei entrato come <b id="acctMail"></b>. Per il widget su iPhone tocca il pulsante: copia un codice da incollare in Scriptable. Ogni volta che lo tocchi il codice precedente smette di funzionare.</p>
@@ -828,7 +869,7 @@ html.gated,html.gated body{overflow:hidden}
     <div class="grab" aria-hidden="true"></div>
     <div class="shead"><h2>Altro</h2><button id="sheetClose">Chiudi</button></div>
     <div class="slist">
-      <button class="navbtn" data-v="grafici" style="--c:var(--ink)"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span><b>Grafici</b><span>Studio, proteine, sonno, allenamenti e lettura</span></button>
+      <button class="navbtn" data-v="grafici" style="--c:var(--ink)"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span><b>Grafici</b><span>Studio, proteine, calorie, sonno e allenamenti</span></button>
       <button class="navbtn" data-v="scheda" style="--c:var(--c-train)"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><b>Scheda</b><span>La tua scheda della palestra</span></button>
       <button class="navbtn" data-v="alimenti" style="--c:var(--c-prot)"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 7c-3.5-3-8-1-8 4 0 5 4 10 8 9 4 1 8-4 8-9 0-5-4.5-7-8-4z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg></span><b>Alimenti</b><span>Proteine dei cibi più comuni</span></button>
       <button class="navbtn" data-v="obiettivi" style="--c:var(--muted)"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></svg></span><b>Obiettivi</b><span>Peso, studio e allenamenti</span></button>
@@ -865,7 +906,8 @@ const nf=v=>(Math.round(v*10)/10).toLocaleString('it-IT');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const todayISO=()=>iso(new Date());
 
-const S={peso:70,gkg:1.8,studyGoal:4,trainTarget:3,sleepGoal:7.5};
+const S={peso:70,gkg:1.8,studyGoal:4,trainTarget:3,sleepGoal:7.5,kcalGoal:2700};
+const goalK=()=>Math.round(+S.kcalGoal||2700);
 const st={entries:{},cal:'train',bar:'study',view:'home',date:todayISO(),week:0,draft:null,draftDate:null,dirty:false,db:null,local:false,armDel:false};
 const goalP=()=>Math.round(S.peso*S.gkg);
 
@@ -877,7 +919,7 @@ let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 /* ---------- navigazione ---------- */
 const VIEWS=['home','oggi','spese','grafici','resoconto','scheda','alimenti','obiettivi'];
 const VNAME={home:'Home',oggi:'Oggi',spese:'Spese',grafici:'Grafici',resoconto:'Resoconto',scheda:'Scheda',alimenti:'Alimenti',obiettivi:'Obiettivi'};
-const VSUB={oggi:'Studio, allenamento, proteine e lettura della giornata.',spese:'Le uscite, annotate in pochi tocchi.',grafici:'Studio, proteine, sonno, allenamenti e lettura delle ultime settimane.',resoconto:'Il voto della settimana, in trentesimi.',scheda:'La tua scheda della palestra.',alimenti:'Quante proteine ci sono nei cibi più comuni.',obiettivi:'Peso, studio e allenamenti: da qui nasce il voto.'};
+const VSUB={oggi:'Studio, allenamento, proteine, calorie e lettura della giornata.',spese:'Le uscite, annotate in pochi tocchi.',grafici:'Studio, proteine, calorie, sonno, allenamenti e lettura delle ultime settimane.',resoconto:'Il voto della settimana, in trentesimi.',scheda:'La tua scheda della palestra.',alimenti:'Quante proteine ci sono nei cibi più comuni.',obiettivi:'Peso, calorie, studio e allenamenti: da qui nasce il voto.'};
 const MORE=['grafici','scheda','alimenti','obiettivi'];
 function show(v){st.view=v;VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   $('#pageHead').hidden=v==='home';$('#pageTitle').textContent=VNAME[v];$('#pageSub').textContent=VSUB[v]||'';
@@ -913,7 +955,7 @@ $$('.navbtn[data-v]').forEach(b=>b.onclick=()=>{sheet(false);go(b.dataset.v)});
 window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(VIEWS.includes(h)&&h!==st.view)show(h)});
 
 /* ---------- OGGI ---------- */
-function blank(){return{study:0,trained:null,kind:'',minutes:'',read:null,pages:'',protein:0,note:'',sleep:null}}
+function blank(){return{study:0,trained:null,kind:'',minutes:'',read:null,pages:'',protein:0,kcal:0,note:'',sleep:null}}
 function loadDraft(){const e=st.entries[st.date];if(st.draftDate!==st.date)st.armDel=false;st.draft=e?{...blank(),...e}:blank();st.draftDate=st.date;st.dirty=false}
 function touch(){st.dirty=true;renderOggi()}
 function fmtLong(d){return `${DL[d.getDay()]} ${d.getDate()} ${ML[d.getMonth()]}`}
@@ -942,6 +984,11 @@ function renderOggi(){
   $('#protGoalLbl').textContent=p>=g?'fabbisogno coperto':`mancano ${g-p} g`;
   const bar=$('#protBar');bar.style.width=Math.min(100,p/g*100)+'%';bar.className=p>=g?'ok':'';
   if(document.activeElement!==$('#protIn'))$('#protIn').value=p||'';
+  const kg=goalK(),k=+D.kcal||0;
+  $('#kcalVal').innerHTML=`${k.toLocaleString('it-IT')}<small>/ ${kg.toLocaleString('it-IT')} kcal</small>`;
+  $('#kcalGoalLbl').textContent=k>=kg?'fabbisogno raggiunto':`mancano ${(kg-k).toLocaleString('it-IT')} kcal`;
+  const kb=$('#kcalBar');kb.style.width=Math.min(100,k/kg*100)+'%';kb.className=k>=kg?'ok':'';
+  if(document.activeElement!==$('#kcalIn'))$('#kcalIn').value=k||'';
   if(document.activeElement!==$('#note'))$('#note').value=D.note||'';
   const sl=D.sleep;$('#sleepVal').innerHTML=`${sl==null?'–':nf(sl)}<small>ore</small>`;$('#sleepRange').value=sl==null?(S.sleepGoal||7.5):sl;$('#sleepLbl').textContent=sl==null?'quante ore hai dormito?':'ore dormite';
   const ex=st.entries[st.date];
@@ -966,6 +1013,8 @@ $('#rdPages').oninput=e=>{st.draft.pages=e.target.value===''?'':Math.max(0,+e.ta
 $('#trMin').oninput=e=>{st.draft.minutes=e.target.value===''?'':Math.max(0,+e.target.value);st.dirty=true;renderOggi()};
 $$('[data-add]').forEach(b=>b.onclick=()=>{st.draft.protein=(+st.draft.protein||0)+(+b.dataset.add);touch()});
 $('#protIn').oninput=e=>{st.draft.protein=Math.max(0,+e.target.value||0);st.dirty=true;renderOggi()};
+$$('[data-kadd]').forEach(b=>b.onclick=()=>{st.draft.kcal=(+st.draft.kcal||0)+(+b.dataset.kadd);touch()});
+$('#kcalIn').oninput=e=>{st.draft.kcal=Math.max(0,Math.round(+e.target.value||0));st.dirty=true;renderOggi()};
 $('#note').oninput=e=>{st.draft.note=e.target.value;st.dirty=true;$('#save').textContent=st.entries[st.date]?'Aggiorna giornata':'Registra giornata'};
 $('#dPrev').onclick=()=>{st.date=iso(addDays(parse(st.date),-1));renderOggi()};
 $('#dNext').onclick=()=>{if(st.date<todayISO()){st.date=iso(addDays(parse(st.date),1));renderOggi()}};
@@ -979,6 +1028,7 @@ $('#save').onclick=async()=>{
   if(e.trained){e.kind=D.kind||'';e.minutes=D.minutes===''?null:+D.minutes}
   if(D.read!=null){e.read=D.read===true;if(e.read)e.pages=D.pages===''||D.pages==null?null:+D.pages}
   if(D.sleep!=null&&D.sleep!=='')e.sleep=+D.sleep;
+  if(+D.kcal>0)e.kcal=Math.round(+D.kcal);
   const date=st.date;st.entries[date]=e;st.dirty=false;
   try{await writeDay(date,e);toast('Giornata registrata')}catch(err){toast(err&&err.code==='quota_exceeded'?'Spazio esaurito: cancella giorni vecchi':'Non salvato, riprova');st.dirty=true}
   render();
@@ -1012,7 +1062,12 @@ function barChart(items,goal,unit,cls){
 function renderGrafici(){
   const days=lastN(14);
   const g=goalP();
-  $('#chProt').innerHTML=barChart(days.map(x=>({v:x.e&&x.e.protein?x.e.protein:null,lab:x.d.getDate(),sub:DS[(x.d.getDay()+6)%7],title:fmtLong(x.d)})),g,'g',it=>it.v>=g?'ok':'under');
+  const pd=days.map(x=>({v:x.e&&x.e.protein?x.e.protein:null,lab:x.d.getDate(),sub:DS[(x.d.getDay()+6)%7],title:fmtLong(x.d)}));
+  $('#chProt').innerHTML=barChart(pd,g,'g',it=>it.v>=g?'ok':'under');
+  const pv=pd.filter(i=>i.v!=null);$('#chProtSub').textContent=pv.length?`media ${Math.round(pv.reduce((a,i)=>a+i.v,0)/pv.length)} g · ${pv.filter(i=>i.v>=g).length}/${pv.length} coperti`:'';
+  const kg=goalK(),kd=days.map(x=>({v:x.e&&x.e.kcal?x.e.kcal:null,lab:x.d.getDate(),sub:DS[(x.d.getDay()+6)%7],title:fmtLong(x.d)}));
+  $('#chKcal').innerHTML=barChart(kd,kg,'kcal',it=>it.v>=kg?'ok':'under');
+  const kv=kd.filter(i=>i.v!=null);$('#chKcalSub').textContent=kv.length?`media ${Math.round(kv.reduce((a,i)=>a+i.v,0)/kv.length).toLocaleString('it-IT')} kcal · ${kv.filter(i=>i.v>=kg).length}/${kv.length} raggiunti`:'ancora nessun giorno';
   const SL=st.bar==='sleep',bc=$('#barCard');bc.classList.toggle('k-study',!SL);bc.classList.toggle('k-sleep',SL);
   $('#barTitle').textContent=SL?'Ore di sonno':'Ore di studio';
   $$('[data-bar]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bar===st.bar));
@@ -1051,7 +1106,8 @@ function weekStats(ms){
   const readLog=L.filter(e=>e.read!=null).length,readDays=L.filter(e=>e.read).length,pages=L.filter(e=>e.read&&e.pages).reduce((a,e)=>a+e.pages,0);
   const best=L.length?L.reduce((a,e)=>e.study>a.study?e:a):null;
   const sl=L.filter(e=>typeof e.sleep==='number'),sleepN=sl.length,sleepAvg=sleepN?sl.reduce((a,e)=>a+e.sleep,0)/sleepN:0;
-  return{days,elapsed,logged:L.length,study,trained,mins,protAvg,protMet,readLog,readDays,pages,best,sleepN,sleepAvg};
+  const kl=L.filter(e=>e.kcal>0),kcalN=kl.length,kcalAvg=kcalN?kl.reduce((a,e)=>a+e.kcal,0)/kcalN:0,kcalMet=kl.filter(e=>e.kcal>=goalK()).length;
+  return{days,elapsed,logged:L.length,study,trained,mins,protAvg,protMet,readLog,readDays,pages,best,sleepN,sleepAvg,kcalN,kcalAvg,kcalMet};
 }
 function grade(ws){
   if(!ws.elapsed||!ws.logged)return null;
@@ -1078,6 +1134,7 @@ function renderReso(){
   P.push(s);
   P.push(`Ti sei allenato <b>${ws.trained} ${ws.trained===1?'volta':'volte'}</b> su ${G.tt} ${st.week===0&&n<7?'previste finora':'previste'}${ws.mins?`, per un totale di ${ws.mins} minuti`:''}.`);
   P.push(ws.protAvg?`Proteine: media di <b>${Math.round(ws.protAvg)} g</b> al giorno su un fabbisogno di ${goalP()} g. Lo hai coperto ${ws.protMet} ${ws.protMet===1?'giorno':'giorni'} su ${n}.`:'Non hai registrato le proteine questa settimana.');
+  if(ws.kcalN)P.push(`Calorie: media di <b>${Math.round(ws.kcalAvg).toLocaleString('it-IT')} kcal</b> al giorno su un fabbisogno di ${goalK().toLocaleString('it-IT')} kcal (${ws.kcalN} ${ws.kcalN===1?'giorno segnato':'giorni segnati'}, raggiunto ${ws.kcalMet} ${ws.kcalMet===1?'volta':'volte'})${prev&&prev.kcalN?`, contro ${Math.round(prev.kcalAvg).toLocaleString('it-IT')} della settimana prima`:''}.`);
   if(ws.sleepN)P.push(`Hai dormito in media <b>${nf(ws.sleepAvg)} ore</b> a notte (${ws.sleepN} ${ws.sleepN===1?'notte segnata':'notti segnate'})${prev&&prev.sleepN?`, contro ${nf(prev.sleepAvg)} della settimana prima`:''}.`);
   if(ws.readLog)P.push(`Hai letto <b>${ws.readDays} ${ws.readDays===1?'giorno':'giorni'}</b> su ${n}${ws.pages?`, per un totale di ${ws.pages} pagine`:''}.`);
   const weak=[['studio',G.sr],['allenamento',G.tr],['proteine',G.pr]].sort((a,b)=>a[1]-b[1])[0];
@@ -1343,24 +1400,34 @@ $('#foodClear').onclick=()=>{fs.q='';$('#foodQ').value='';renderFoods();$('#food
 
 /* ---------- obiettivi ---------- */
 function renderSet(){
-  const map={sPeso:'peso',sGkg:'gkg',sStudy:'studyGoal',sTrain:'trainTarget',sSleep:'sleepGoal'};
+  const map={sPeso:'peso',sGkg:'gkg',sStudy:'studyGoal',sTrain:'trainTarget',sSleep:'sleepGoal',sKcal:'kcalGoal'};
+  const cm={cAlt:'alt',cEta:'eta',cSex:'sex',cAct:'act'};for(const id in cm)if(S[cm[id]]!=null&&document.activeElement!==$('#'+id))$('#'+id).value=S[cm[id]];
   for(const id in map)if(document.activeElement!==$('#'+id))$('#'+id).value=S[map[id]];
   $('#sGoalOut').textContent=goalP()+' g al giorno';
 }
 ['sPeso','sGkg'].forEach(id=>$('#'+id).oninput=()=>{const p=+$('#sPeso').value,g=+$('#sGkg').value;if(p&&g)$('#sGoalOut').textContent=Math.round(p*g)+' g al giorno'});
 $('#saveSet').onclick=async()=>{
-  const v={peso:+$('#sPeso').value||S.peso,gkg:+$('#sGkg').value||S.gkg,studyGoal:+$('#sStudy').value||S.studyGoal,trainTarget:Math.max(0,Math.min(7,Math.round(+$('#sTrain').value))),sleepGoal:Math.max(4,Math.min(12,Math.round((+$('#sSleep').value||S.sleepGoal||7.5)*2)/2))};
+  const v={peso:+$('#sPeso').value||S.peso,gkg:+$('#sGkg').value||S.gkg,studyGoal:+$('#sStudy').value||S.studyGoal,trainTarget:Math.max(0,Math.min(7,Math.round(+$('#sTrain').value))),sleepGoal:Math.max(4,Math.min(12,Math.round((+$('#sSleep').value||S.sleepGoal||7.5)*2)/2)),kcalGoal:Math.max(1000,Math.min(6000,Math.round(+$('#sKcal').value||goalK())))};
+  if(+$('#cAlt').value)v.alt=+$('#cAlt').value;if(+$('#cEta').value)v.eta=+$('#cEta').value;v.sex=$('#cSex').value;v.act=$('#cAct').value;
   Object.assign(S,v);
   try{if(st.db)await st.db.doc('settings/main').set(v);else lsSet('lp_settings',v);toast('Obiettivi salvati')}catch(e){toast('Non salvati, riprova')}
   render();
 };
 
 
+$('#cCalc').onclick=()=>{
+  const w=+$('#sPeso').value||S.peso,h=+$('#cAlt').value,a=+$('#cEta').value,f=+$('#cAct').value||1.55;
+  if(!h||!a){toast('Scrivi altezza ed età');return}
+  const bmr=10*w+6.25*h-5*a+($('#cSex').value==='f'?-161:5),k=Math.round(bmr*f/10)*10;
+  $('#sKcal').value=k;$('#kcalNote').textContent=`Stima: metabolismo a riposo ${Math.round(bmr)} kcal × attività ${String(f).replace('.',',')} = ${k.toLocaleString('it-IT')} kcal al giorno. Tocca "Salva obiettivi" per usarla.`;
+};
+
 /* ---------- home ---------- */
 const IC={study:'<svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>',
  train:'<svg class="i" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>',
  prot:'<svg class="i" viewBox="0 0 24 24"><path d="M12 7c-3.5-3-8-1-8 4 0 5 4 10 8 9 4 1 8-4 8-9 0-5-4.5-7-8-4z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg>',
  read:'<svg class="i" viewBox="0 0 24 24"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>',
+ kcal:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.3 3 2.5 3 0-3-1.5-5 0-8z"/></svg>',
  money:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>'};
 const hr={study:0,prot:0,train:0};
 function setRing(id,f){const c=$('#'+id);c.style.strokeDasharray=`${Math.max(0.001,Math.min(1,f)*100)} 100`;c.style.opacity=f>0?1:0}
@@ -1396,9 +1463,10 @@ function renderHome(){
   $('#hTiles').innerHTML=
     tile('study','oggi','Studio',`${nf(sH)}<small>h</small>`,sH>=S.studyGoal?'obiettivo raggiunto':`obiettivo ${nf(S.studyGoal)} h`,hr.study)+
     tile('prot','oggi','Proteine',`${pG}<small>g</small>`,pG>=g?'fabbisogno coperto':`mancano ${g-pG} g`,hr.prot)+
+    tile('kcal','oggi','Calorie',`${(e?+e.kcal||0:0).toLocaleString('it-IT')}<small>kcal</small>`,(e&&e.kcal>=goalK())?'fabbisogno raggiunto':`obiettivo ${goalK().toLocaleString('it-IT')}`,(e?+e.kcal||0:0)/goalK())+
     tile('train','oggi','Allenamento',!e?'–':e.trained?esc(e.kind||'Sì'):'Riposo',!e?'non ancora segnato':e.trained&&e.minutes?`${e.minutes} minuti`:e.trained?'fatto':'giorno di recupero',null)+
     tile('read','oggi','Lettura',!e||e.read==null?'–':e.read?(e.pages?`${e.pages}<small>pag.</small>`:'Sì'):'No',!e||e.read==null?'non ancora segnata':e.read?'oggi hai letto':'oggi niente lettura',null)+
-    tile('money','spese','Spese di oggi',`${eur0(spentT)}<small>€</small>`,`${eur0(spentW)} € in settimana`,null,true);
+    tile('money','spese','Spese di oggi',`${eur0(spentT)}<small>€</small>`,`${eur0(spentW)} € in settimana`,null);
   $$('#hTiles [data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='oggi')st.date=todayISO();go(b.dataset.go)});
   // settimana
   const m0=monday(now);let h='';
